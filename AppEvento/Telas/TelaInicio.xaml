@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AppEvento.Telas.TelaInicio"
+             NavigationPage.HasNavigationBar="False">
+    <VerticalStackLayout VerticalOptions="CenterAndExpand"
+                         Padding="10">
+        <Label 
+            Text="Programe seu Evento aqui!!"
+            HorizontalTextAlignment="Center"
+            Margin="20"
+            FontFamily="RubikBubbles"
+            FontSize="50"
+            TextColor="{StaticResource Primary}"/>
+
+        <Frame Padding="10">
+            <VerticalStackLayout>
+                <Grid RowDefinitions="Auto, Auto"
+                      ColumnDefinitions="*, *, 2*">
+                    <Label Grid.Row="0" Grid.Column="0"
+                           Text="Adultos:" />
+
+                    <Label Grid.Row="0" Grid.Column="1"
+                           TextColor="{StaticResource Primary}"
+                           Text="{Binding Value}"
+                           BindingContext="{x:Reference stp_pessoas}"/>
+
+                    <Entry Grid.Row="0" Grid.Column="2"
+                             x:Name="stp_pessoas"
+                              />
+                </Grid>
+
+                <Label Text="Escolha o tipo do evento:"/>
+
+                <Picker Title="ﾠ"
+                        x:Name="pck_tipo"
+                    ItemDisplayBinding="{Binding Tipo}"/>
+
+                <Frame Padding="10" Margin="10">
+                    <VerticalStackLayout VerticalOptions="StartAndExpand">
+                        <Label Text="Período do Evento&#10;" />
+                        <HorizontalStackLayout VerticalOptions="StartAndExpand">
+                            <Label Text="Inicio:" />
+                            <DatePicker x:Name="dtp_checkin"
+                                            DateSelected="dtp_checkin_DateSelected"
+                                            Format="dd/MM/yyyy"/>
+                        </HorizontalStackLayout>
+                        <HorizontalStackLayout VerticalOptions="StartAndExpand">
+                            <Label Text="Termino:" />
+                            <DatePicker x:Name="dtp_checkout"
+                                            Format="dd/MM/yyyy" />
+                        </HorizontalStackLayout>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <Button Text="Avançar"
+                        Clicked="Button_Clicked_1"/>
+
+            </VerticalStackLayout>
+        </Frame>
+        <Button Text="Sobre o App"
+                Clicked="Button_Clicked"/>
+    </VerticalStackLayout>
+</ContentPage>
