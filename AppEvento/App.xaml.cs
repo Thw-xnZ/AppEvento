@@ -1,23 +1,25 @@
 ﻿using AppEvento.Models;
+
 using AppEvento.Telas;
 
 namespace AppEvento
 {
     public partial class App : Application
     {
-        public List<Periodo> result_Periodo = new List<Periodo>()
-        {
+
+        public List<Periodo> result_Periodo =
+        [
             new Periodo()
             {
                 Tipo = "Diaria",
-                ValorDia = 120
+                ValorDia = 120,
             },
             new Periodo()
             {
-                Tipo = "Periodo Prolongado",
+                Tipo = "Prolongado",
                 ValorDia = 135
             },
-        };
+        ];
 
         public App()
         {

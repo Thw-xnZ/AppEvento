@@ -15,7 +15,7 @@
         Clicked="Button_Clicked"/>
 
         <Label 
-            Text="MyHotel"
+            Text="ClickEvento"
             HorizontalTextAlignment="Center"
             Margin="20"
             FontFamily="RubikBubbles"

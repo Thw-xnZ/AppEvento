@@ -20,7 +20,7 @@ public partial class TelaInicio : ContentPage
         dtp_checkout.MinimumDate = dtp_checkin.Date.AddDays(1);
         dtp_checkout.MaximumDate = dtp_checkin.Date.AddMonths(1);
     }
-    private void dtp_checkin_DateSelected(object sender, DateChangedEventArgs e)
+    public void dtp_checkin_DateSelected(object sender, DateChangedEventArgs e)
     {
         DatePicker elemento = sender as DatePicker;
 
@@ -30,7 +30,7 @@ public partial class TelaInicio : ContentPage
         dtp_checkout.MaximumDate = data_selecionada_checkin.AddMonths(1);
     }
 
-    private async void Button_Clicked_1(object sender, EventArgs e)
+    public async void Button_Clicked_1(object sender, EventArgs e)
     {
         try
         {
@@ -38,20 +38,20 @@ public partial class TelaInicio : ContentPage
 
             if (TipoEscolhido == null)
                 throw new Exception("Por favor, selecione o tipo do Evento antes de continuar.");
+            else
+                ((App)Application.Current).TipoEscolhido = TipoEscolhido.Tipo;
 
-            ((App)Application.Current).TipoEscolhido = TipoEscolhido.Tipo;
-            Evento l = new Evento()
+            Evento h = new()
             {
                 Tipo = TipoEscolhido,
-
-                QntPessoas = Convert.ToInt32(stp_pessoas),
+                QntPessoas = Convert.ToInt16(stp_pessoas.Text),
+                Nome = stp_eventoN.Text,
                 DataInicio = dtp_checkin.Date,
                 DataFim = dtp_checkout.Date,
             };
-
             await Navigation.PushAsync(new ListaEventos()
             {
-                BindingContext = l
+                BindingContext = h
             });
         }
         catch (Exception ex)
@@ -63,5 +63,9 @@ public partial class TelaInicio : ContentPage
     private async void Button_Clicked(object sender, EventArgs e)
     {
         await Navigation.PushAsync(new Sobre());
+    }
+
+    private async void Button_Clicked_2(object sender, EventArgs e)
+    {
     }
 }

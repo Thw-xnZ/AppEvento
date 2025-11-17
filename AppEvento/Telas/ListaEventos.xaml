@@ -4,25 +4,27 @@
              x:Class="AppEvento.Telas.ListaEventos">
     <VerticalStackLayout VerticalOptions="CenterAndExpand">
 
-        <Label Text=""
-               x:Name="pck_tipo"
+        <Label Text="{Binding Nome}"
+               x:Name="stp_eventoN"
                TextColor="{StaticResource Primary}"
                FontFamily="RubikBubbles"
                FontSize="50"
+               Margin="50"
                HorizontalTextAlignment="Center" />
 
         <Frame Margin="10">
             <VerticalStackLayout>
                 <HorizontalStackLayout>
-                    <Label Text="Adultos: ﾠ"
+                    <Label Text="Tipo de evento ﾠ"
                            TextColor="{StaticResource Primary}" />
-                    <Label Text=" {Binding }"/>
+                    <Label Text="{Binding Tipo}"/>
                 </HorizontalStackLayout>
 
                 <HorizontalStackLayout>
-                    <Label Text="Crianças: ﾠ"
+                    <Label Text="Quantidade de Pessoas ﾠ"
                            TextColor="{StaticResource Primary}" />
-                    <Label Text=" {Binding }"/>
+                    <Label Text="{Binding QntPessoas}"
+                           />
                 </HorizontalStackLayout>
             </VerticalStackLayout>
         </Frame>
@@ -30,16 +32,19 @@
         <Frame Margin="10">
             <Grid ColumnDefinitions="*, *, *"
                   RowDefinitions="Auto, Auto">
-                <Label Grid.Row="0" Grid.Column="0" Text="Check-in:"
+                <Label Grid.Row="0" Grid.Column="0" Text="Data de Inicio:"
                                                     TextColor="{StaticResource Primary}"></Label>
-                <Label Grid.Row="0" Grid.Column="1" Text="Check-out:"
+                <Label Grid.Row="0" Grid.Column="1" Text="Data de Termino:"
                                                     TextColor="{StaticResource Primary}"></Label>
-                <Label Grid.Row="0" Grid.Column="2" Text="Estadia:"
+                <Label Grid.Row="0" Grid.Column="2" Text="Duração do evento:"
                                                     TextColor="{StaticResource Primary}" ></Label>
 
-                <Label Grid.Row="1" Grid.Column="0" Text=" {Binding DataCheckIn, StringFormat='{}{0:dd/MM/yyyy}'}"/>
-                <Label Grid.Row="1" Grid.Column="1" Text=" {Binding DataCheckOut, StringFormat='{}{0:dd/MM/yyyy}'}"/>
-                <Label Grid.Row="1" Grid.Column="2" Text=" {Binding Estadia.Days}"/>
+                <Label Grid.Row="1" Grid.Column="0" Text="{Binding DataInicio, StringFormat='{}{0:dd/MM/yyyy}'}"
+                       x:Name="dtp_checkin"/>
+                <Label Grid.Row="1" Grid.Column="1" Text="{Binding DataFim, StringFormat='{}{0:dd/MM/yyyy}'}"
+                       x:Name="dtp_checkout"/>
+                <Label Grid.Row="1" Grid.Column="2" Text="{Binding Dias}"
+                       x:Name="qtd_diasT"/>
             </Grid>
         </Frame>
 
@@ -47,13 +52,26 @@
             <HorizontalStackLayout>
                 <Label Text="Valor Total:ﾠ"
                        TextColor="{StaticResource Primary}"/>
-                <Label Text=" {Binding ValorTotal, StringFormat='{}{0:c}'}"/>
+                <Label Text="{Binding ValorTotal, StringFormat='{}{0:c}'}"
+                       x:Name="valor_total"/>
             </HorizontalStackLayout>
         </Frame>
 
-        <Button Text="Voltar"
-                HorizontalOptions="Center"
+        <Grid RowDefinitions="Auto"
+              ColumnDefinitions="2*,2*">
+            
+            <Button Text="Voltar"
+                Grid.Row="0" Grid.Column="0"
+                Margin="20"
+                WidthRequest="140"
+                HeightRequest="10"
                 Clicked="Button_Clicked_1" />
-
+            <Button Text="Salvar"
+                    Grid.Row="0" Grid.Column="1"
+                    Margin="20"
+                    WidthRequest="140"
+                    HeightRequest="10"
+                    Clicked="Button_Clicked"/>
+        </Grid>
     </VerticalStackLayout>
 </ContentPage>
